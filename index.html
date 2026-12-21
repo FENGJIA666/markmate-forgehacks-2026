@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Markmate · Draw the missing sign</title>
+<link rel="stylesheet" href="book.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+<symbol id="flask" viewBox="0 0 24 24"><path d="M8 3h8m-6 0v7L3 20q-1 2 2 2h14q3 0 2-2l-7-10V3M7 15h10"/></symbol>
+<symbol id="redo" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="M8 4 3 9l5 5M3 9h11a6 6 0 0 1 0 12h-4"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="clear" viewBox="0 0 24 24"><path d="m3 14 11-11 7 7-11 11H9L3 15zm4-4 7 7m-4 4h11"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+<symbol id="pen" viewBox="0 0 24 24"><path d="m3 21 6-1L21 8l-5-5-12 12-1 6zm10-15 5 5M4 15l5 5"/></symbol>
+<symbol id="key" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 10h.1m4 0h.1m4 0h.1m4 0h.1M8 15h8"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></symbol>
+</defs></svg>
+<header>
+<div class="brand"><svg viewBox="0 0 44 42" aria-hidden="true"><path fill="#5944d5" d="M2 8Q2 1 11 4L22 8 33 4Q42 1 42 8L40 34Q39 38 34 37L22 40 10 37Q5 38 4 33Z"/><path d="M14 15v4m16-4v4M15 25q7 8 14 0" fill="none" stroke="white" stroke-width="3.4" stroke-linecap="round"/><path d="M33 2v8l3-2 3 2V2" fill="#ffae34"/></svg>Markmate</div>
+<nav aria-label="Notebook"><button id="lab"><svg><use href="#flask"/></svg>Model lab<span id="badge" hidden></span></button><button id="restart" aria-label="Restart practice" title="Restart practice"><svg><use href="#redo"/></svg></button></nav>
+</header>
+<main>
+<div class="tracker">
+<h1>Draw the missing sign</h1>
+<div class="track"><div id="steps" aria-hidden="true"></div><strong id="count"></strong></div>
+</div>
+<section id="sheet">
+<article id="card">
+<div class="storytext">
+<div class="kicker"><svg><use href="#book"/></svg><span id="chapter"></span></div>
+<h2 id="title"></h2>
+<p id="story"></p>
+</div>
+<div id="drawing" aria-hidden="true"></div>
+</article>
+<section id="desk" aria-label="Your answer">
+<div id="equation" aria-label="Number sentence"></div>
+<div id="inkpanel">
+<div class="row"><div class="mode" aria-label="Answer method"><button id="drawmode" aria-pressed="true"><svg><use href="#pen"/></svg>Draw</button><button id="keys" aria-pressed="false"><svg><use href="#key"/></svg>Type</button></div>
+<div id="edits"><button id="undo" aria-label="Undo stroke" title="Undo stroke"><svg><use href="#back"/></svg></button><button id="erase" title="Clear drawing" aria-label="Clear drawing"><svg><use href="#clear"/></svg></button></div></div>
+<div id="pad">
+<div id="empty"><span>+ &nbsp; − &nbsp; × &nbsp; ÷</span>Draw one sign here</div>
+<canvas id="ink" aria-label="Draw a math sign with a mouse, pen or finger. Use Type for the keyboard."></canvas>
+</div>
+<div id="action"><button class="primary" id="read">Read my sign<svg><use href="#arrow"/></svg></button>
+<button id="slash">Try a handwritten slash</button></div>
+</div>
+<div id="result" hidden aria-live="polite"></div>
+</section>
+</section>
+<footer><span><svg><use href="#lock"/></svg>Drawings stay on this page and disappear on reload.</span><button id="stats">24 examples · On-device model</button></footer>
+</main>
+<dialog id="modal" aria-labelledby="modtitle"><div class="row"><h2 id="modtitle">Model lab</h2><button id="exit" title="Close" aria-label="Close"><svg><use href="#close"/></svg></button></div><div id="inside"></div></dialog>
+<script src="model.js"></script><script src="bench.js"></script><script src="pictures.js"></script><script src="practice.js"></script>
+</body></html>
